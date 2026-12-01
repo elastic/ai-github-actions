@@ -1,10 +1,10 @@
 # Dogfood: @claude mentions on PRs using local composite action
 #
-# DISABLED (Cheery Fireworks / Infosec): maintainer @claude + mutable PR head
-# checkout gave fork authors a write-token race that could retarget unprotected
-# floating tags. Workflow is also disabled in Actions settings. Kept as
-# an always-false repository check so a manual re-enable still cannot run until this file is changed.
-# Internal tracking: Obs robots #5537 (Cheery Fireworks).
+# DISABLED: maintainer @claude + mutable PR head checkout gave fork authors a
+# write-token race that could retarget unprotected floating tags. Also disabled
+# in Actions settings. Job gate is an always-false repository sentinel (not
+# `if: false`: actionlint if-cond rejects constant false). Manual re-enable
+# still cannot run until this file changes.
 name: "Internal: Claude Mention (PR)"
 
 on:
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   respond:
-    # Always-false gate (non-constant so actionlint if-cond allows it).
+    # Always-false gate. Tried `if: false`; actionlint if-cond fails on constants.
     if: github.repository == 'elastic/never-enable-claude-mention-in-pr'
     runs-on: ubuntu-latest
     steps:
