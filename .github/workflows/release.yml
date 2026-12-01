@@ -83,7 +83,13 @@ jobs:
             --title "$TAG" \
             --notes "${NOTES_HEADER}$(gh api repos/${{ github.repository }}/releases/generate-notes -f tag_name="$TAG" --jq '.body')"
 
+      # Floating majors (v0, v1, …) are protected by a repository tag ruleset
+      # (Cheery Fireworks). Bypass is OrganizationAdmin only — not this
+      # GITHUB_TOKEN / github-actions[bot]. Expect GH013 until release uses a
+      # dedicated App on the bypass list, or an org admin moves the major tag.
+      # See RELEASE.md.
       - name: Update major version tag
+        continue-on-error: true
         run: |
           MAJOR="${{ steps.version.outputs.major }}"
           TAG="${{ steps.version.outputs.tag }}"
@@ -96,6 +102,9 @@ jobs:
           # The -f flag allows overwriting an existing tag
           # The -a flag creates an annotated tag with a message
           git tag -fa "$MAJOR" "$TAG" -m "Release $TAG"
-          git push origin "$MAJOR" --force
-          
-          echo "Updated $MAJOR to point to $TAG"
+          if git push origin "$MAJOR" --force; then
+            echo "Updated $MAJOR to point to $TAG"
+          else
+            echo "::warning::Could not update floating major tag $MAJOR (tag ruleset). Semver release $TAG was created; an organization admin must move $MAJOR, or wire a release App bypass. See RELEASE.md."
+            exit 1
+          fi

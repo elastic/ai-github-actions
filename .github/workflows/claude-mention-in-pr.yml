@@ -1,4 +1,10 @@
 # Dogfood: @claude mentions on PRs using local composite action
+#
+# DISABLED (Cheery Fireworks / Infosec): maintainer @claude + mutable PR head
+# checkout gave fork authors a write-token race that could retarget unprotected
+# floating tags. Workflow is also disabled in Actions settings. Kept as
+# if: false so a manual re-enable still cannot run until this file is changed.
+# Internal tracking: Obs robots #5537 (Cheery Fireworks).
 name: "Internal: Claude Mention (PR)"
 
 on:
@@ -6,9 +12,7 @@ on:
     types: [created]
 
 permissions:
-  contents: write
-  issues: read
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.issue.number }}
@@ -16,10 +20,7 @@ concurrency:
 
 jobs:
   respond:
-    if: >-
-      contains(github.event.comment.body, '@claude') &&
-      github.event.issue.pull_request != null &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

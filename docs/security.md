@@ -8,3 +8,7 @@ This page summarizes key guidance. For the full policy and examples, see https:/
 - Use minimum `permissions:` and prefer `contents: read` to prevent unintended pushes.
 - Treat user-controlled text as untrusted and avoid interpolating it into shell commands.
 - Review action pinning guidance and consider SHA pinning for production use.
+
+## Cheery Fireworks
+
+Legacy `@claude` dogfood workflows are disabled (settings + `if: false`). Floating major tags `v[0-9]` are protected by a repository tag ruleset without an Actions-bot bypass. See the Cheery Fireworks section in [SECURITY.md](https://github.com/elastic/ai-github-actions/blob/main/SECURITY.md#cheery-fireworks-containment-2026-12) for the GH-AW `mention-in-pr` assessment.

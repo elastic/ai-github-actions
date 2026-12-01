@@ -213,6 +213,37 @@ Shell commands only use safe, controlled values like:
 - `github.event.issue.number` (numeric, safe)
 - `github.event.comment.id` (numeric, safe)
 
+## Cheery Fireworks containment (2026-12)
+
+Infosec investigation **Cheery Fireworks** (HackerOne): a TOCTOU race on the legacy `@claude` PR mention path. A maintainer comment authorized a job that later checked out whatever commit the PR head pointed to. An external fork author who pushed in that gap could run code under a write-scoped `GITHUB_TOKEN` and retarget an unprotected floating major tag (`v0`).
+
+### What we did in this repository
+
+1. Disabled `Internal: Claude Mention (PR)` and `Internal: Claude Mention (Issue)` in Actions settings, and hard-blocked both workflow files with `if: false`.
+2. Added an active repository **tag ruleset** for floating majors `refs/tags/v[0-9]` (create/update/delete). Bypass is **OrganizationAdmin only** — not `github-actions[bot]`, so a compromised Actions job cannot move `v0`.
+3. SHA-pinned `elastic/ai-github-claude-code-action` away from the floating `@working-forks` branch in every Claude composite under `claude-workflows/`.
+
+Legacy Claude dogfood is not being reworked; this repository is on a path toward archive. Downstream callers of Claude composites at `@v0` should migrate away. Tag protection stops the supply-chain retarget even if an old composite still runs elsewhere.
+
+`elastic/oblt-aw` did **not** need an emergency code change for this H1 path (it does not call these Claude dogfood workflows; remaining upstream locks pin `@main`, not `@v0`).
+
+### GH-AW `mention-in-pr` assessment
+
+Verdict: **not the same H1 class** as the Claude dogfood race for moving `v0`.
+
+Evidence from `.github/workflows/gh-aw-mention-in-pr.lock.yml` / source `.md`:
+
+| Control | Finding |
+|---------|---------|
+| Trigger gate | `roles: [admin, maintainer, write]` — external fork authors cannot authorize the run |
+| Agent job token | `contents: read` (plus read-scoped issue/PR/actions); agent runs under sandbox (`awf`) on the default lock |
+| Writes | Separate `safe_outputs` / conclusion jobs apply typed outputs (comments, reviews, push-to-PR-branch). Not a single job that both executes untrusted PR checkout and holds blanket write for arbitrary git tag moves |
+| Fork push | Documented: cannot push to fork PR heads |
+
+Residual risk (different, lower for this H1): after a trusted comment, the agent still checks out current PR head and may run untrusted tree content. Sandbox + read-scoped agent token reduce impact versus the Claude write-token path. Prefer the sandboxed lock over `gh-aw-mention-in-pr-no-sandbox` (`dangerously-disable-sandbox-agent: true`). Comment-time SHA pinning for GH-AW checkout remains a possible hardening follow-up, not required to close the Claude/`v0` H1 thread.
+
+Internal tracking: Obs robots issue 5537 (Cheery Fireworks remediation). Infosec channel: `#infosec-ps-261126-cheery-fireworks`.
+
 ## Reporting Security Issues
 
 If you discover a security vulnerability in these actions, please report it using [GitHub's private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability):

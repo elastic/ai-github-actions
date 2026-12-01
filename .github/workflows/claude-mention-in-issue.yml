@@ -1,4 +1,8 @@
 # Dogfood: @claude mentions on issues using local composite action
+#
+# DISABLED (Cheery Fireworks / Infosec): same Claude dogfood class as the PR
+# mention workflow. Disabled in Actions settings and hard-blocked here.
+# Internal tracking: Obs robots #5537 (Cheery Fireworks).
 name: "Internal: Claude Mention (Issue)"
 
 on:
@@ -6,9 +10,7 @@ on:
     types: [created]
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: read
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.issue.number }}
@@ -16,10 +18,7 @@ concurrency:
 
 jobs:
   respond:
-    if: >-
-      contains(github.event.comment.body, '@claude') &&
-      github.event.issue.pull_request == null &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
