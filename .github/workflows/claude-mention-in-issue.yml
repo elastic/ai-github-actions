@@ -1,7 +1,8 @@
 # Dogfood: @claude mentions on issues using local composite action
 #
 # DISABLED (Cheery Fireworks / Infosec): same Claude dogfood class as the PR
-# mention workflow. Disabled in Actions settings and hard-blocked here.
+# mention workflow. Disabled in Actions settings and hard-blocked here with
+# an always-false repository check so a manual re-enable still cannot run until this file is changed.
 # Internal tracking: Obs robots #5537 (Cheery Fireworks).
 name: "Internal: Claude Mention (Issue)"
 
@@ -18,7 +19,8 @@ concurrency:
 
 jobs:
   respond:
-    if: false
+    # Always-false gate (non-constant so actionlint if-cond allows it).
+    if: github.repository == 'elastic/never-enable-claude-mention-in-issue'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
