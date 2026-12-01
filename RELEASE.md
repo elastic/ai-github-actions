@@ -5,12 +5,12 @@
 This repository uses semver tags with floating major version tags:
 
 - **Semver tags** (`v0.1.0`, `v0.2.0`, `v1.0.0`) — Immutable, point to specific commits
-- **Major version tags** (`v0`, `v1`) — Floating, always point to the latest semver in that major
+- **Major version tags** (`v0`, `v1`) — Floating; intended to track the latest semver in that major, but may lag when the tag ruleset blocks the release bot (see below)
 
 Users can reference actions using:
-- `@v0` — Floating major version (recommended for most users)
-- `@v0.1.0` — Exact semver (for reproducibility)
+- `@v0.1.0` — Exact semver (recommended while floating majors need a manual move)
 - `@<commit-sha>` — Full commit SHA (maximum security)
+- `@v0` — Floating major; may still point at an older release until an org admin updates it
 
 See [SECURITY.md](SECURITY.md#action-pinning) for security considerations around tag vs SHA pinning.
 

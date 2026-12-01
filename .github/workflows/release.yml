@@ -8,9 +8,8 @@
 #   git tag v0.1.0
 #   git push origin v0.1.0
 #
-# This allows users to reference either:
-#   - elastic/ai-github-actions/...@v0       (latest v0.x.x)
-#   - elastic/ai-github-actions/...@v0.1.0   (exact version)
+# Prefer exact semver (or SHA). Floating majors may lag until an org admin
+# moves them under the tag ruleset — see RELEASE.md.
 
 name: "Internal: Release"
 
@@ -61,18 +60,20 @@ jobs:
           MAJOR="${{ steps.version.outputs.major }}"
           SHA="${{ steps.version.outputs.sha }}"
           
-          # Create release notes header with SHA for pinning
+          # Prefer exact tag/SHA: floating major may lag when the ruleset blocks
+          # the major-tag update step (continue-on-error).
           NOTES_HEADER="## Installation
 
           \`\`\`yaml
-          # Use floating major version (recommended)
-          - uses: elastic/ai-github-actions/...@${MAJOR}
-
-          # Pin to this exact release
+          # Prefer this exact release (recommended)
           - uses: elastic/ai-github-actions/...@${TAG}
 
           # Pin to commit SHA (maximum security)
           - uses: elastic/ai-github-actions/...@${SHA}
+
+          # Floating major — may still point at an older release until an org
+          # admin moves ${MAJOR} (tag ruleset blocks github-actions[bot])
+          - uses: elastic/ai-github-actions/...@${MAJOR}
           \`\`\`
 
           ---
