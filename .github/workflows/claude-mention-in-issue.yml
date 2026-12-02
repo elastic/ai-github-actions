@@ -1,4 +1,9 @@
 # Dogfood: @claude mentions on issues using local composite action
+#
+# DISABLED: same Claude dogfood class as the PR mention workflow. Also disabled
+# in Actions settings. Job gate is an always-false repository sentinel (not
+# `if: false`: actionlint if-cond rejects constant false). Manual re-enable
+# still cannot run until this file changes.
 name: "Internal: Claude Mention (Issue)"
 
 on:
@@ -6,9 +11,7 @@ on:
     types: [created]
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: read
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.issue.number }}
@@ -16,10 +19,8 @@ concurrency:
 
 jobs:
   respond:
-    if: >-
-      contains(github.event.comment.body, '@claude') &&
-      github.event.issue.pull_request == null &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    # Always-false gate. Tried `if: false`; actionlint if-cond fails on constants.
+    if: github.repository == 'elastic/never-enable-claude-mention-in-issue'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
