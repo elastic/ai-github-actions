@@ -18,6 +18,8 @@ engine:
   id: copilot
   # Required on gh-aw >= v0.91.x: BYOK Copilot disables native web-fetch unless SDK mode is on.
   copilot-sdk: true
+  # Keep the CLI on protocol v3 for the SDK bundled with gh-aw v0.92.5.
+  version: "1.0.98"
   model: ${{ inputs.model }}
   concurrency:
     group: "gh-aw-copilot-${{ github.workflow }}-issue-fixer-unrestricted-${{ github.event.issue.number }}"
