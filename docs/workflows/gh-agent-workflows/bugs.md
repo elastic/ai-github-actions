@@ -49,7 +49,7 @@ Reviews 28 days of git history for user-facing changes that could introduce bugs
 
 ### Safe outputs
 
-- `create-issue` — file a bug report (max 1, auto-closes older reports)
+- `create-issue` — file a bug report (max 1, does not auto-close older reports)
 
 ### Example workflow
 

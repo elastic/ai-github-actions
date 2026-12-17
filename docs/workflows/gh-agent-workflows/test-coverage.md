@@ -49,7 +49,7 @@ Identifies code paths with no or minimal test coverage by running coverage tools
 
 ### Safe outputs
 
-- `create-issue` — file a test coverage report (max 1, auto-closes older reports)
+- `create-issue` — file a test coverage report (max 1, does not auto-close older reports)
 
 ### Example workflow
 

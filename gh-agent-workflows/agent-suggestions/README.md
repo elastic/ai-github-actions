@@ -32,4 +32,4 @@ See [example.yml](example.yml) for the full workflow file.
 
 ## Safe Outputs
 
-- `create-issue` — file an agent suggestions report (max 1, auto-closes older reports)
+- `create-issue` — file an agent suggestions report (max 1, does not auto-close older reports)

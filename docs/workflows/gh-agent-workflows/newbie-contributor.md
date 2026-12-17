@@ -55,7 +55,7 @@ Reads all contributor-facing documentation (README, CONTRIBUTING, DEVELOPING, et
 
 ### Safe outputs
 
-- `create-issue` — file a new contributor docs review (max 1, auto-closes older reports)
+- `create-issue` — file a new contributor docs review (max 1, does not auto-close older reports)
 
 ### Example workflow
 
@@ -99,7 +99,7 @@ Like Newbie Contributor Patrol, but also cross-references the repo's documentati
 
 ### Safe outputs
 
-- `create-issue` — file an external new contributor docs review (max 1, auto-closes older reports)
+- `create-issue` — file an external new contributor docs review (max 1, does not auto-close older reports)
 
 ### Example workflow
 
