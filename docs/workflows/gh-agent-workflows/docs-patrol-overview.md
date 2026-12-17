@@ -48,7 +48,7 @@ Scans recent commits (7-day lookback by default) for public API or behavioral ch
 
 ### Safe outputs
 
-- `create-issue` — file a docs patrol report (max 1, auto-closes older reports)
+- `create-issue` — file a docs patrol report (max 1, does not auto-close older reports)
 
 ### Example workflow
 
@@ -93,7 +93,7 @@ Like Docs Patrol, but focuses on changes that require updates to published Elast
 
 ### Safe outputs
 
-- `create-issue` — file an external docs patrol report (max 1, auto-closes older reports)
+- `create-issue` — file an external docs patrol report (max 1, does not auto-close older reports)
 
 ### Example workflow
 

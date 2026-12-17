@@ -42,7 +42,7 @@ Scans user-facing text sources for typos, grammatical errors, unclear error mess
 
 ### Safe outputs
 
-- `create-issue` — file a text improvement report (max 1, auto-closes older reports)
+- `create-issue` — file a text improvement report (max 1, does not auto-close older reports)
 
 ### Example workflow
 

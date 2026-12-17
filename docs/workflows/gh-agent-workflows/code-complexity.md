@@ -51,7 +51,7 @@ Scans source files (by language or custom glob) for overly complex code — deep
 
 ### Safe outputs
 
-- `create-issue` — file a complexity report (max 1, auto-closes older reports)
+- `create-issue` — file a complexity report (max 1, does not auto-close older reports)
 
 ### Example workflow
 

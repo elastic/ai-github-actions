@@ -49,4 +49,4 @@ Each edit dimension accepts one of three levels:
 
 ## Safe Outputs
 
-- `create-issue` — file a text improvement report (max 1, auto-closes older reports)
+- `create-issue` — file a text improvement report (max 1, does not auto-close older reports)

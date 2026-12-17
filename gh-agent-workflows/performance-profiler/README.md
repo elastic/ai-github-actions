@@ -34,4 +34,4 @@ See [example.yml](example.yml) for the full workflow file.
 
 ## Safe Outputs
 
-- `create-issue` — file a performance profiling report (max 1, auto-closes older reports)
+- `create-issue` — file a performance profiling report (max 1, does not auto-close older reports)
